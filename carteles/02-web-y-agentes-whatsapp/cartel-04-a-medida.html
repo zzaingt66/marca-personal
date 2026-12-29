@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Serie 02 — Cartel 04 | Nos adaptamos a cualquier requerimiento</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --base-paper: #F5F5F3;
+      --base-ink: #121417;
+      --accent: #CC0052;
+      --ink-muted: #2D3036;
+      --ink-rule: rgba(18, 20, 23, 0.14);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #E4E4E0;
+      font-family: 'Figtree', sans-serif;
+      color: var(--base-ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px;
+    }
+
+    body.export-mode {
+      padding: 0;
+      margin: 0;
+      background: var(--base-paper);
+      min-height: auto;
+      display: block;
+    }
+
+    .poster {
+      width: 1080px;
+      height: 1350px;
+      background: var(--base-paper);
+      color: var(--base-ink);
+      padding: 152px 84px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .safe-frame {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .hero {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .headline {
+      font-family: 'Archivo', sans-serif;
+      font-weight: 900;
+      font-size: 64px;
+      line-height: 1;
+      letter-spacing: -0.025em;
+      color: var(--base-ink);
+      text-wrap: balance;
+    }
+
+    .subheadline {
+      font-size: 25.5px;
+      font-weight: 500;
+      line-height: 1.35;
+      color: var(--ink-muted);
+      text-wrap: balance;
+    }
+
+    .signal-rule {
+      width: 100%;
+      height: 6px;
+      background: var(--accent);
+    }
+
+    /* Proceso real en 4 etapas (secuencia genuina) */
+    .process-panel {
+      background: #FFFFFF;
+      border: 1.5px solid var(--ink-rule);
+      border-radius: 16px;
+      padding: 22px 26px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .process-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--base-ink);
+    }
+
+    .process-sub {
+      font-size: 15.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .capabilities {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: 44px;
+    }
+
+    .cap-item {
+      padding: 24px 0;
+      border-bottom: 1.5px solid var(--ink-rule);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .cap-item:nth-last-child(-n+2) {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .cap-item:nth-child(-n+2) {
+      padding-top: 0;
+    }
+
+    .cap-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .cap-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 2px;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .cap-title {
+      font-family: 'Archivo', sans-serif;
+      font-weight: 800;
+      font-size: 24px;
+      line-height: 1.18;
+      color: var(--base-ink);
+    }
+
+    .cap-desc {
+      font-size: 19.5px;
+      line-height: 1.36;
+      font-weight: 500;
+      color: var(--ink-muted);
+      padding-left: 24px;
+      text-wrap: pretty;
+    }
+  </style>
+</head>
+<body>
+  <main class="poster" aria-label="Desarrollo a medida adaptable a cualquier requerimiento de negocio">
+    <div class="safe-frame">
+      <header class="hero">
+        <h1 class="headline">Nos adaptamos a tu negocio</h1>
+        <p class="subheadline">Primero entendemos tus problemas reales; luego diseñamos la aplicación web o agente IA exacto para resolverlos.</p>
+      </header>
+
+      <div class="signal-rule" aria-hidden="true"></div>
+
+      <div class="process-panel">
+        <div class="process-bar">
+          <span>Cómo construimos tu solución</span>
+          <span class="process-sub">Sin plantillas rígidas</span>
+        </div>
+
+        <svg viewBox="0 0 856 208" width="100%" height="208" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Flujo en 4 pasos: Diagnóstico, Solución a medida, Web y Agente IA, Entrega en producción">
+          <defs>
+            <pattern id="grid2" width="24" height="24" patternUnits="userSpaceOnUse">
+              <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#121417" stroke-opacity="0.055" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect x="0" y="0" width="856" height="208" rx="10" fill="url(#grid2)" />
+
+          <!-- Conectores -->
+          <line x1="198" y1="104" x2="232" y2="104" stroke="#CC0052" stroke-width="2.6" />
+          <path d="M224 96L234 104L224 112" stroke="#CC0052" stroke-width="2.6" stroke-linecap="square" />
+
+          <line x1="418" y1="104" x2="452" y2="104" stroke="#CC0052" stroke-width="2.6" />
+          <path d="M444 96L454 104L444 112" stroke="#CC0052" stroke-width="2.6" stroke-linecap="square" />
+
+          <line x1="638" y1="104" x2="672" y2="104" stroke="#CC0052" stroke-width="2.6" />
+          <path d="M664 96L674 104L664 112" stroke="#CC0052" stroke-width="2.6" stroke-linecap="square" />
+
+          <!-- Paso 1 -->
+          <rect x="16" y="34" width="182" height="140" rx="10" fill="#F5F5F3" stroke="#121417" stroke-width="2" />
+          <rect x="30" y="48" width="28" height="28" rx="6" fill="#CC0052" />
+          <text x="44" y="68" text-anchor="middle" fill="#FFFFFF" font-family="Archivo, sans-serif" font-weight="800" font-size="16">1</text>
+          <text x="30" y="106" fill="#121417" font-family="Archivo, sans-serif" font-weight="800" font-size="18">Diagnóstico</text>
+          <text x="30" y="131" fill="#2D3036" font-family="Figtree, sans-serif" font-weight="600" font-size="14.5">Identificamos el</text>
+          <text x="30" y="151" fill="#2D3036" font-family="Figtree, sans-serif" font-weight="600" font-size="14.5">problema real</text>
+
+          <!-- Paso 2 -->
+          <rect x="236" y="34" width="182" height="140" rx="10" fill="#F5F5F3" stroke="#121417" stroke-width="2" />
+          <rect x="250" y="48" width="28" height="28" rx="6" fill="#CC0052" />
+          <text x="264" y="68" text-anchor="middle" fill="#FFFFFF" font-family="Archivo, sans-serif" font-weight="800" font-size="16">2</text>
+          <text x="250" y="106" fill="#121417" font-family="Archivo, sans-serif" font-weight="800" font-size="18">Propuesta</text>
+          <text x="250" y="131" fill="#2D3036" font-family="Figtree, sans-serif" font-weight="600" font-size="14.5">Flujo y alcance</text>
+          <text x="250" y="151" fill="#2D3036" font-family="Figtree, sans-serif" font-weight="600" font-size="14.5">a tu medida</text>
+
+          <!-- Paso 3 -->
+          <rect x="456" y="34" width="182" height="140" rx="10" fill="#121417" />
+          <rect x="470" y="48" width="28" height="28" rx="6" fill="#CC0052" />
+          <text x="484" y="68" text-anchor="middle" fill="#FFFFFF" font-family="Archivo, sans-serif" font-weight="800" font-size="16">3</text>
+          <text x="470" y="106" fill="#F5F5F3" font-family="Archivo, sans-serif" font-weight="800" font-size="18">Desarrollo</text>
+          <text x="470" y="131" fill="#C8CBD2" font-family="Figtree, sans-serif" font-weight="600" font-size="14.5">App web, datos</text>
+          <text x="470" y="151" fill="#C8CBD2" font-family="Figtree, sans-serif" font-weight="600" font-size="14.5">y agente IA</text>
+
+          <!-- Paso 4 -->
+          <rect x="676" y="34" width="164" height="140" rx="10" fill="#CC0052" />
+          <rect x="690" y="48" width="28" height="28" rx="6" fill="#121417" />
+          <text x="704" y="68" text-anchor="middle" fill="#FFFFFF" font-family="Archivo, sans-serif" font-weight="800" font-size="16">4</text>
+          <text x="690" y="106" fill="#FFFFFF" font-family="Archivo, sans-serif" font-weight="800" font-size="18">En marcha</text>
+          <text x="690" y="131" fill="#FFFFFF" font-family="Figtree, sans-serif" font-weight="600" font-size="14.5">En línea y con</text>
+          <text x="690" y="151" fill="#FFFFFF" font-family="Figtree, sans-serif" font-weight="600" font-size="14.5">soporte real</text>
+        </svg>
+      </div>
+
+      <div class="capabilities">
+        <div class="cap-item">
+          <div class="cap-head">
+            <span class="cap-dot" aria-hidden="true"></span>
+            <h2 class="cap-title">Cualquier tipo de negocio</h2>
+          </div>
+          <p class="cap-desc">Restaurantes, talleres, tiendas, consultorios, logística o cualquier operación con clientes.</p>
+        </div>
+
+        <div class="cap-item">
+          <div class="cap-head">
+            <span class="cap-dot" aria-hidden="true"></span>
+            <h2 class="cap-title">Integración real</h2>
+          </div>
+          <p class="cap-desc">Conectamos tu agente de WhatsApp con bases de datos, precios, agendas o rutas de envío.</p>
+        </div>
+
+        <div class="cap-item">
+          <div class="cap-head">
+            <span class="cap-dot" aria-hidden="true"></span>
+            <h2 class="cap-title">Atención 24/7 con criterio</h2>
+          </div>
+          <p class="cap-desc">Responde preguntas frecuentes, toma datos del cliente y avisa a tu equipo cuando se requiere.</p>
+        </div>
+
+        <div class="cap-item">
+          <div class="cap-head">
+            <span class="cap-dot" aria-hidden="true"></span>
+            <h2 class="cap-title">A medida y escalable</h2>
+          </div>
+          <p class="cap-desc">Construido en la tecnología ideal para tu presupuesto, listo para crecer con tu negocio.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    if (new URLSearchParams(window.location.search).get('export') === '1') {
+      document.body.classList.add('export-mode');
+    }
+  </script>
+</body>
+</html>

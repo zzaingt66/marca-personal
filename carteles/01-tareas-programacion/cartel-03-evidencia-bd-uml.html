@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cartel 03 — Evidencia: Bases de datos SQL, MER y UML</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --base-paper: #F5F5F3;
+      --base-ink: #121417;
+      --accent: #CC0052;
+
+      --ink-muted: #45484F;
+      --ink-rule: rgba(18, 20, 23, 0.13);
+      --paper-muted: #C8CBD2;
+      --paper-dim: #B2B6BE;
+      --paper-rule: rgba(245, 245, 243, 0.14);
+      --accent-code: #FF6B9D;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #E4E4E0;
+      font-family: 'Figtree', sans-serif;
+      color: var(--base-ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px;
+    }
+
+    body.export-mode {
+      padding: 0;
+      margin: 0;
+      background: var(--base-paper);
+      min-height: auto;
+      display: block;
+    }
+
+    .poster {
+      width: 1080px;
+      height: 1350px;
+      background: var(--base-paper);
+      color: var(--base-ink);
+      padding: 152px 104px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .safe-frame {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .hero {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .headline {
+      font-family: 'Archivo', sans-serif;
+      font-weight: 900;
+      font-size: 64px;
+      line-height: 1.01;
+      letter-spacing: -0.025em;
+      color: var(--base-ink);
+      text-wrap: balance;
+    }
+
+    .subheadline {
+      font-size: 23px;
+      font-weight: 500;
+      line-height: 1.38;
+      color: var(--ink-muted);
+      max-width: 780px;
+      text-wrap: balance;
+    }
+
+    .signal-rule {
+      width: 100%;
+      height: 5px;
+      background: var(--accent);
+    }
+
+    .diagram-panel {
+      border: 1.5px solid var(--ink-rule);
+      border-radius: 16px;
+      background: #FFFFFF;
+      padding: 18px 24px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .diagram-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--base-ink);
+    }
+
+    .diagram-caption {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .sql-panel {
+      background: var(--base-ink);
+      color: var(--base-paper);
+      border-radius: 16px;
+      padding: 20px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .sql-top {
+      display: flex;
+      justify-content: space-between;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14.5px;
+      color: var(--paper-muted);
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--paper-rule);
+    }
+
+    .sql-code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 16px;
+      line-height: 1.58;
+      white-space: pre;
+    }
+
+    .kw { color: var(--accent-code); font-weight: 600; }
+    .cm { color: var(--paper-dim); font-style: italic; }
+
+    .deliverables-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      column-gap: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--ink-rule);
+    }
+
+    .deliv {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .deliv-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .deliv-mark {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .deliv-title {
+      font-family: 'Archivo', sans-serif;
+      font-weight: 800;
+      font-size: 19px;
+      color: var(--base-ink);
+    }
+
+    .deliv-desc {
+      font-size: 16.5px;
+      line-height: 1.35;
+      font-weight: 500;
+      color: var(--ink-muted);
+      padding-left: 20px;
+    }
+  </style>
+</head>
+<body>
+  <main class="poster" aria-label="Muestra de modelado de bases de datos SQL, diagramas MER y documentación UML">
+    <div class="safe-frame">
+      <header class="hero">
+        <h1 class="headline">Bases de datos, UML e informes</h1>
+        <p class="subheadline">Modelado relacional normalizado, consultas SQL verificadas y documentación técnica en PDF.</p>
+      </header>
+
+      <div class="signal-rule" aria-hidden="true"></div>
+
+      <div class="diagram-panel">
+        <div class="diagram-bar">
+          <span>Modelo Entidad-Relación (3FN)</span>
+          <span class="diagram-caption">Muestra ilustrativa</span>
+        </div>
+
+        <svg viewBox="0 0 824 214" width="100%" height="214" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagrama relacional entre Estudiante, Inscripción y Curso">
+          <defs>
+            <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+              <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#121417" stroke-opacity="0.055" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect x="0" y="0" width="824" height="214" rx="10" fill="url(#grid)" />
+
+          <!-- Conectores en magenta señal -->
+          <line x1="230" y1="108" x2="304" y2="108" stroke="#CC0052" stroke-width="2.6" />
+          <line x1="242" y1="97" x2="242" y2="119" stroke="#CC0052" stroke-width="2.6" />
+          <line x1="288" y1="108" x2="304" y2="96" stroke="#CC0052" stroke-width="2.6" />
+          <line x1="288" y1="108" x2="304" y2="120" stroke="#CC0052" stroke-width="2.6" />
+          <text x="252" y="92" fill="#CC0052" font-family="Archivo, sans-serif" font-weight="800" font-size="14">1 : N</text>
+
+          <line x1="520" y1="108" x2="594" y2="108" stroke="#CC0052" stroke-width="2.6" />
+          <line x1="536" y1="108" x2="520" y2="96" stroke="#CC0052" stroke-width="2.6" />
+          <line x1="536" y1="108" x2="520" y2="120" stroke="#CC0052" stroke-width="2.6" />
+          <line x1="582" y1="97" x2="582" y2="119" stroke="#CC0052" stroke-width="2.6" />
+          <text x="542" y="92" fill="#CC0052" font-family="Archivo, sans-serif" font-weight="800" font-size="14">N : 1</text>
+
+          <!-- Entidad 1 -->
+          <rect x="16" y="24" width="214" height="166" rx="10" fill="#F5F5F3" stroke="#121417" stroke-width="2" />
+          <path d="M16 34C16 28.477 20.477 24 26 24H220C225.523 24 230 28.477 230 34V62H16V34Z" fill="#121417" />
+          <text x="30" y="49" fill="#F5F5F3" font-family="Archivo, sans-serif" font-weight="800" font-size="15">ESTUDIANTE</text>
+          <text x="30" y="92" fill="#CC0052" font-family="JetBrains Mono, monospace" font-weight="600" font-size="13.5">PK</text>
+          <text x="60" y="92" fill="#121417" font-family="JetBrains Mono, monospace" font-size="13.5">id_estudiante</text>
+          <text x="60" y="122" fill="#121417" font-family="JetBrains Mono, monospace" font-size="13.5">nombre</text>
+          <text x="60" y="152" fill="#121417" font-family="JetBrains Mono, monospace" font-size="13.5">carrera</text>
+
+          <!-- Entidad 2 -->
+          <rect x="304" y="24" width="216" height="166" rx="10" fill="#F5F5F3" stroke="#CC0052" stroke-width="2.2" />
+          <path d="M304 34C304 28.477 308.477 24 314 24H510C515.523 24 520 28.477 520 34V62H304V34Z" fill="#CC0052" />
+          <text x="318" y="49" fill="#F5F5F3" font-family="Archivo, sans-serif" font-weight="800" font-size="15">INSCRIPCION</text>
+          <text x="318" y="92" fill="#CC0052" font-family="JetBrains Mono, monospace" font-weight="600" font-size="13.5">PK</text>
+          <text x="348" y="92" fill="#121417" font-family="JetBrains Mono, monospace" font-size="13.5">id_inscripcion</text>
+          <text x="318" y="120" fill="#CC0052" font-family="JetBrains Mono, monospace" font-weight="600" font-size="13.5">FK</text>
+          <text x="348" y="120" fill="#121417" font-family="JetBrains Mono, monospace" font-size="13.5">id_estudiante</text>
+          <text x="318" y="148" fill="#CC0052" font-family="JetBrains Mono, monospace" font-weight="600" font-size="13.5">FK</text>
+          <text x="348" y="148" fill="#121417" font-family="JetBrains Mono, monospace" font-size="13.5">id_curso</text>
+          <text x="348" y="176" fill="#121417" font-family="JetBrains Mono, monospace" font-size="13.5">nota_final</text>
+
+          <!-- Entidad 3 -->
+          <rect x="594" y="24" width="214" height="166" rx="10" fill="#F5F5F3" stroke="#121417" stroke-width="2" />
+          <path d="M594 34C594 28.477 598.477 24 604 24H798C803.523 24 808 28.477 808 34V62H594V34Z" fill="#121417" />
+          <text x="608" y="49" fill="#F5F5F3" font-family="Archivo, sans-serif" font-weight="800" font-size="15">CURSO</text>
+          <text x="608" y="92" fill="#CC0052" font-family="JetBrains Mono, monospace" font-weight="600" font-size="13.5">PK</text>
+          <text x="638" y="92" fill="#121417" font-family="JetBrains Mono, monospace" font-size="13.5">id_curso</text>
+          <text x="638" y="122" fill="#121417" font-family="JetBrains Mono, monospace" font-size="13.5">materia</text>
+          <text x="638" y="152" fill="#121417" font-family="JetBrains Mono, monospace" font-size="13.5">creditos</text>
+        </svg>
+      </div>
+
+      <div class="sql-panel">
+        <div class="sql-top">
+          <span>consulta_promedios.sql</span>
+          <span>SQL Relacional</span>
+        </div>
+        <pre class="sql-code"><span class="cm">-- Promedio por materia para cursos con más de 5 inscritos</span>
+<span class="kw">SELECT</span> c.materia, <span class="kw">COUNT</span>(i.id_estudiante) <span class="kw">AS</span> inscritos,
+       <span class="kw">ROUND</span>(<span class="kw">AVG</span>(i.nota_final), 2) <span class="kw">AS</span> promedio
+<span class="kw">FROM</span> curso c
+<span class="kw">INNER JOIN</span> inscripcion i <span class="kw">ON</span> c.id_curso = i.id_curso
+<span class="kw">GROUP BY</span> c.materia <span class="kw">HAVING COUNT</span>(*) &gt; 5;</pre>
+      </div>
+
+      <div class="deliverables-row">
+        <div class="deliv">
+          <div class="deliv-head">
+            <span class="deliv-mark" aria-hidden="true"></span>
+            <h2 class="deliv-title">Normalización</h2>
+          </div>
+          <p class="deliv-desc">Tablas limpias de 1FN a 3FN con llaves claras.</p>
+        </div>
+
+        <div class="deliv">
+          <div class="deliv-head">
+            <span class="deliv-mark" aria-hidden="true"></span>
+            <h2 class="deliv-title">Diagramas UML</h2>
+          </div>
+          <p class="deliv-desc">Casos de uso, clases y secuencia bien trazados.</p>
+        </div>
+
+        <div class="deliv">
+          <div class="deliv-head">
+            <span class="deliv-mark" aria-hidden="true"></span>
+            <h2 class="deliv-title">Informe en PDF</h2>
+          </div>
+          <p class="deliv-desc">Scripts comentados y explicación lista para entrega.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    if (new URLSearchParams(window.location.search).get('export') === '1') {
+      document.body.classList.add('export-mode');
+    }
+  </script>
+</body>
+</html>

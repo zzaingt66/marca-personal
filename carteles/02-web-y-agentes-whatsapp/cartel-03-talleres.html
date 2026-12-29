@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Serie 02 — Cartel 03 | Solución para talleres</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --base-paper: #F5F5F3;
+      --base-ink: #121417;
+      --accent: #CC0052;
+      --ink-muted: #2D3036;
+      --ink-rule: rgba(18, 20, 23, 0.14);
+      --paper-muted: #C8CBD2;
+      --paper-rule: rgba(245, 245, 243, 0.14);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #E4E4E0;
+      font-family: 'Figtree', sans-serif;
+      color: var(--base-ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px;
+    }
+
+    body.export-mode {
+      padding: 0;
+      margin: 0;
+      background: var(--base-paper);
+      min-height: auto;
+      display: block;
+    }
+
+    .poster {
+      width: 1080px;
+      height: 1350px;
+      background: var(--base-paper);
+      color: var(--base-ink);
+      padding: 152px 84px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .safe-frame {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .hero {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .headline {
+      font-family: 'Archivo', sans-serif;
+      font-weight: 900;
+      font-size: 64px;
+      line-height: 1;
+      letter-spacing: -0.025em;
+      color: var(--base-ink);
+    }
+
+    .subheadline {
+      font-size: 26px;
+      font-weight: 500;
+      line-height: 1.35;
+      color: var(--ink-muted);
+      text-wrap: balance;
+    }
+
+    .signal-rule {
+      width: 100%;
+      height: 6px;
+      background: var(--accent);
+    }
+
+    /* Problema -> Solución */
+    .problem-strip {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .box-problem,
+    .box-solution {
+      border-radius: 14px;
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .box-problem {
+      background: #FFFFFF;
+      border: 1.5px solid var(--ink-rule);
+    }
+
+    .box-solution {
+      background: var(--base-ink);
+      color: var(--base-paper);
+    }
+
+    .box-tag {
+      font-family: 'Archivo', sans-serif;
+      font-weight: 800;
+      font-size: 18px;
+      color: var(--accent);
+    }
+
+    .box-solution .box-tag {
+      color: #FF6B9D;
+    }
+
+    .box-text {
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 1.35;
+      color: var(--base-ink);
+    }
+
+    .box-solution .box-text {
+      color: var(--base-paper);
+    }
+
+    /* Panel web de órdenes + aviso automático por WhatsApp */
+    .board-panel {
+      background: #FFFFFF;
+      border: 1.5px solid var(--ink-rule);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .board-head {
+      padding: 15px 24px;
+      background: var(--base-ink);
+      color: var(--base-paper);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .board-sample {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--paper-muted);
+    }
+
+    .orders-list {
+      padding: 10px 24px 16px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .order-row {
+      display: grid;
+      grid-template-columns: 112px 1fr auto;
+      column-gap: 16px;
+      align-items: center;
+      padding: 15px 0;
+      border-bottom: 1px solid var(--ink-rule);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .order-row:last-child {
+      border-bottom: none;
+    }
+
+    .order-id {
+      font-family: 'Archivo', sans-serif;
+      font-weight: 800;
+      font-size: 19px;
+      color: var(--base-ink);
+    }
+
+    .order-desc {
+      font-size: 19.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .badge {
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 16px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge-neutral {
+      background: #EAEAE6;
+      color: var(--base-ink);
+    }
+
+    .badge-ready {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .auto-alert {
+      background: var(--base-ink);
+      color: var(--base-paper);
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      font-size: 18.5px;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+
+    .auto-label {
+      color: #FF6B9D;
+      font-family: 'Archivo', sans-serif;
+      font-weight: 800;
+      font-size: 16px;
+      white-space: nowrap;
+    }
+
+    /* Resultados */
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      column-gap: 24px;
+      padding-top: 22px;
+      border-top: 1.5px solid var(--ink-rule);
+    }
+
+    .pillar {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .pillar-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pillar-mark {
+      width: 11px;
+      height: 11px;
+      border-radius: 2px;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .pillar-title {
+      font-family: 'Archivo', sans-serif;
+      font-weight: 800;
+      font-size: 21px;
+      color: var(--base-ink);
+    }
+
+    .pillar-desc {
+      font-size: 18px;
+      line-height: 1.32;
+      font-weight: 600;
+      color: var(--ink-muted);
+      padding-left: 21px;
+    }
+  </style>
+</head>
+<body>
+  <main class="poster" aria-label="Evidencia de solución web y agente IA en WhatsApp para talleres">
+    <div class="safe-frame">
+      <header class="hero">
+        <h1 class="headline">Solución para talleres</h1>
+        <p class="subheadline">Control claro de órdenes, repuestos y clientes con avisos automáticos por WhatsApp en cada avance.</p>
+      </header>
+
+      <div class="signal-rule" aria-hidden="true"></div>
+
+      <div class="problem-strip">
+        <div class="box-problem">
+          <span class="box-tag">Problema habitual</span>
+          <p class="box-text">Órdenes en papel, clientes llamando todo el día para preguntar cómo va su equipo y citas desordenadas.</p>
+        </div>
+        <div class="box-solution">
+          <span class="box-tag">Cómo lo resolvemos</span>
+          <p class="box-text">Panel web de seguimiento conectado a WhatsApp para agendar citas, aprobar cotizaciones y avisar entregas.</p>
+        </div>
+      </div>
+
+      <div class="board-panel">
+        <div class="board-head">
+          <span>Panel de órdenes activas</span>
+          <span class="board-sample">Muestra ilustrativa</span>
+        </div>
+
+        <div class="orders-list">
+          <div class="order-row">
+            <span class="order-id">ORD-204</span>
+            <span class="order-desc">Diagnóstico de frenos y suspensión</span>
+            <span class="badge badge-neutral">En diagnóstico</span>
+          </div>
+          <div class="order-row">
+            <span class="order-id">ORD-205</span>
+            <span class="order-desc">Cambio de kit de embrague</span>
+            <span class="badge badge-neutral">En proceso</span>
+          </div>
+          <div class="order-row">
+            <span class="order-id">ORD-206</span>
+            <span class="order-desc">Mantenimiento preventivo general</span>
+            <span class="badge badge-ready">Listo para entrega</span>
+          </div>
+        </div>
+
+        <div class="auto-alert">
+          <span class="auto-label">Aviso automático</span>
+          <span>"Hola Carlos, la orden ORD-206 ya está lista para recoger. Total aprobado: $240.000."</span>
+        </div>
+      </div>
+
+      <div class="pillars">
+        <div class="pillar">
+          <div class="pillar-head">
+            <span class="pillar-mark" aria-hidden="true"></span>
+            <h2 class="pillar-title">Historial claro</h2>
+          </div>
+          <p class="pillar-desc">Registro por cliente, equipo y repuestos.</p>
+        </div>
+
+        <div class="pillar">
+          <div class="pillar-head">
+            <span class="pillar-mark" aria-hidden="true"></span>
+            <h2 class="pillar-title">Menos interrupciones</h2>
+          </div>
+          <p class="pillar-desc">El agente informa estado y agenda citas.</p>
+        </div>
+
+        <div class="pillar">
+          <div class="pillar-head">
+            <span class="pillar-mark" aria-hidden="true"></span>
+            <h2 class="pillar-title">Aprobación ágil</h2>
+          </div>
+          <p class="pillar-desc">Cotizaciones directas desde WhatsApp.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    if (new URLSearchParams(window.location.search).get('export') === '1') {
+      document.body.classList.add('export-mode');
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cartel 02 — Evidencia: Así se entrega tu código</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --base-paper: #F5F5F3;
+      --base-ink: #121417;
+      --accent: #CC0052;
+
+      --ink-muted: #45484F;
+      --ink-rule: rgba(18, 20, 23, 0.13);
+      --paper-muted: #C8CBD2;
+      --paper-dim: #B2B6BE;
+      --paper-rule: rgba(245, 245, 243, 0.14);
+      --accent-code: #FF6B9D;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #E4E4E0;
+      font-family: 'Figtree', sans-serif;
+      color: var(--base-ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px;
+    }
+
+    body.export-mode {
+      padding: 0;
+      margin: 0;
+      background: var(--base-paper);
+      min-height: auto;
+      display: block;
+    }
+
+    /* Zona segura 1:1 centrada dentro de 4:5 sin footer */
+    .poster {
+      width: 1080px;
+      height: 1350px;
+      background: var(--base-paper);
+      color: var(--base-ink);
+      padding: 152px 104px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .safe-frame {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .hero {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .headline {
+      font-family: 'Archivo', sans-serif;
+      font-weight: 900;
+      font-size: 68px;
+      line-height: 1;
+      letter-spacing: -0.025em;
+      color: var(--base-ink);
+      text-wrap: balance;
+    }
+
+    .subheadline {
+      font-size: 24px;
+      font-weight: 500;
+      line-height: 1.38;
+      color: var(--ink-muted);
+      max-width: 780px;
+      text-wrap: balance;
+    }
+
+    .signal-rule {
+      width: 100%;
+      height: 5px;
+      background: var(--accent);
+    }
+
+    .code-sheet {
+      background: var(--base-ink);
+      color: var(--base-paper);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .code-header {
+      padding: 16px 26px;
+      border-bottom: 1px solid var(--paper-rule);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 15.5px;
+    }
+
+    .file-name {
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .file-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      background: var(--accent);
+    }
+
+    .sample-tag {
+      font-family: 'Figtree', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--paper-muted);
+    }
+
+    .code-body {
+      padding: 26px 28px 28px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 16.5px;
+      line-height: 1.66;
+      white-space: pre;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ln { color: #8C9099; margin-right: 16px; }
+    .kw { color: var(--accent-code); font-weight: 600; }
+    .cm { color: var(--paper-dim); font-style: italic; }
+
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      column-gap: 28px;
+      padding-top: 24px;
+      border-top: 1px solid var(--ink-rule);
+    }
+
+    .pillar {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .pillar-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pillar-mark {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .pillar-title {
+      font-family: 'Archivo', sans-serif;
+      font-weight: 800;
+      font-size: 20px;
+      color: var(--base-ink);
+    }
+
+    .pillar-desc {
+      font-size: 17.5px;
+      line-height: 1.35;
+      font-weight: 500;
+      color: var(--ink-muted);
+      padding-left: 20px;
+    }
+  </style>
+</head>
+<body>
+  <main class="poster" aria-label="Muestra de formato de entrega de código limpio y comentado">
+    <div class="safe-frame">
+      <header class="hero">
+        <h1 class="headline">Así se entrega tu código</h1>
+        <p class="subheadline">Limpio, probado y comentado en español para que entiendas cada parte antes de sustentar.</p>
+      </header>
+
+      <div class="signal-rule" aria-hidden="true"></div>
+
+      <div class="code-sheet">
+        <div class="code-header">
+          <span class="file-name">
+            <span class="file-dot" aria-hidden="true"></span>
+            GestionTurnos.java
+          </span>
+          <span class="sample-tag">Muestra ilustrativa de entrega</span>
+        </div>
+        <pre class="code-body"><span class="ln">01</span><span class="cm">// Cola de atención implementada con POO y validaciones</span>
+<span class="ln">02</span><span class="kw">public class</span> GestionTurnos {
+<span class="ln">03</span>    <span class="kw">private final</span> Queue&lt;Turno&gt; cola = <span class="kw">new</span> LinkedList&lt;&gt;();
+<span class="ln">04</span>
+<span class="ln">05</span>    <span class="cm">// Registra un turno verificando datos obligatorios</span>
+<span class="ln">06</span>    <span class="kw">public void</span> registrar(String usuario, String tramite) {
+<span class="ln">07</span>        <span class="kw">if</span> (usuario == <span class="kw">null</span> || usuario.isBlank()) {
+<span class="ln">08</span>            <span class="kw">throw new</span> IllegalArgumentException(<span class="kw">"Dato requerido"</span>);
+<span class="ln">09</span>        }
+<span class="ln">10</span>        cola.offer(<span class="kw">new</span> Turno(cola.size() + 1, usuario, tramite));
+<span class="ln">11</span>    }
+<span class="ln">12</span>
+<span class="ln">13</span>    <span class="cm">// Atiende en orden FIFO y devuelve el siguiente turno</span>
+<span class="ln">14</span>    <span class="kw">public</span> Optional&lt;Turno&gt; atender() {
+<span class="ln">15</span>        <span class="kw">return</span> Optional.ofNullable(cola.poll());
+<span class="ln">16</span>    }
+<span class="ln">17</span>}</pre>
+      </div>
+
+      <div class="pillars">
+        <div class="pillar">
+          <div class="pillar-head">
+            <span class="pillar-mark" aria-hidden="true"></span>
+            <h2 class="pillar-title">Compila sin fallos</h2>
+          </div>
+          <p class="pillar-desc">Probado en el entorno que pida tu materia.</p>
+        </div>
+
+        <div class="pillar">
+          <div class="pillar-head">
+            <span class="pillar-mark" aria-hidden="true"></span>
+            <h2 class="pillar-title">Bien comentado</h2>
+          </div>
+          <p class="pillar-desc">Lógica explicada en español claro y directo.</p>
+        </div>
+
+        <div class="pillar">
+          <div class="pillar-head">
+            <span class="pillar-mark" aria-hidden="true"></span>
+            <h2 class="pillar-title">Guía de apoyo</h2>
+          </div>
+          <p class="pillar-desc">Resumen breve para sustentar con seguridad.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    if (new URLSearchParams(window.location.search).get('export') === '1') {
+      document.body.classList.add('export-mode');
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Serie 02 — Cartel 01 | Aplicaciones web y agentes IA por WhatsApp</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --base-paper: #F5F5F3;
+      --base-ink: #121417;
+      --accent: #CC0052;
+      --ink-muted: #2D3036;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #E4E4E0;
+      font-family: 'Figtree', sans-serif;
+      color: var(--base-ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px;
+    }
+
+    body.export-mode {
+      padding: 0;
+      margin: 0;
+      background: var(--base-paper);
+      min-height: auto;
+      display: block;
+    }
+
+    /* Lienzo 4:5 (1080x1350) optimizado para lectura en miniatura 1:1 de Marketplace */
+    .poster {
+      width: 1080px;
+      height: 1350px;
+      background: var(--base-paper);
+      color: var(--base-ink);
+      padding: 172px 64px 144px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .safe-frame {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 44px;
+    }
+
+    .hook-section {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .headline {
+      font-family: 'Archivo', sans-serif;
+      font-weight: 900;
+      font-size: 76px;
+      line-height: 0.98;
+      letter-spacing: -0.025em;
+      word-spacing: 0.03em;
+      color: var(--base-ink);
+      text-wrap: balance;
+    }
+
+    .lead {
+      font-size: 34px;
+      font-weight: 500;
+      line-height: 1.3;
+      color: var(--ink-muted);
+      text-wrap: balance;
+    }
+
+    .lead strong {
+      color: var(--base-ink);
+      font-weight: 700;
+    }
+
+    .signal-rule {
+      width: 100%;
+      height: 7px;
+      background: var(--accent);
+    }
+
+    .scope-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: 36px;
+      row-gap: 34px;
+    }
+
+    .scope-item {
+      display: grid;
+      grid-template-columns: 18px 1fr;
+      column-gap: 14px;
+      align-items: start;
+    }
+
+    .scope-dot {
+      width: 15px;
+      height: 15px;
+      border-radius: 3px;
+      background: var(--accent);
+      margin-top: 11px;
+    }
+
+    .scope-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .scope-title {
+      font-family: 'Archivo', sans-serif;
+      font-weight: 800;
+      font-size: 32px;
+      line-height: 1.12;
+      color: var(--base-ink);
+    }
+
+    .scope-sub {
+      font-size: 25px;
+      font-weight: 600;
+      line-height: 1.28;
+      color: var(--ink-muted);
+    }
+
+    .cta-section {
+      display: flex;
+      flex-direction: column;
+      margin-top: 6px;
+    }
+
+    .cta-pill {
+      width: 100%;
+      background: var(--accent);
+      color: var(--base-paper);
+      border-radius: 18px;
+      padding: 38px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 22px;
+    }
+
+    .cta-text-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .cta-main {
+      font-family: 'Archivo', sans-serif;
+      font-weight: 900;
+      font-size: 44px;
+      line-height: 1.04;
+      letter-spacing: -0.02em;
+      color: var(--base-paper);
+    }
+
+    .cta-sub {
+      font-size: 26px;
+      font-weight: 600;
+      color: #FFFFFF;
+    }
+
+    .cta-arrow {
+      width: 68px;
+      height: 68px;
+      border-radius: 14px;
+      background: var(--base-ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+  <main class="poster" aria-label="Cartel principal de creación de aplicaciones web y agentes IA por WhatsApp">
+    <div class="safe-frame">
+      <header class="hook-section">
+        <h1 class="headline">¿Pierdes clientes por atender todo manual?</h1>
+        <p class="lead">Creamos aplicaciones web y agentes de IA en WhatsApp. <strong>Nos adaptamos a cualquier requerimiento de tu negocio.</strong></p>
+      </header>
+
+      <div class="signal-rule" aria-hidden="true"></div>
+
+      <ul class="scope-list">
+        <li class="scope-item">
+          <span class="scope-dot" aria-hidden="true"></span>
+          <div class="scope-copy">
+            <span class="scope-title">Agentes IA en WhatsApp</span>
+            <span class="scope-sub">Responden, cotizan y agendan 24/7.</span>
+          </div>
+        </li>
+        <li class="scope-item">
+          <span class="scope-dot" aria-hidden="true"></span>
+          <div class="scope-copy">
+            <span class="scope-title">Apps web a medida</span>
+            <span class="scope-sub">Pedidos, inventario y panel propio.</span>
+          </div>
+        </li>
+        <li class="scope-item">
+          <span class="scope-dot" aria-hidden="true"></span>
+          <div class="scope-copy">
+            <span class="scope-title">Restaurantes</span>
+            <span class="scope-sub">Menú, pedidos y cálculo de envío.</span>
+          </div>
+        </li>
+        <li class="scope-item">
+          <span class="scope-dot" aria-hidden="true"></span>
+          <div class="scope-copy">
+            <span class="scope-title">Cualquier negocio</span>
+            <span class="scope-sub">Talleres, tiendas, citas y más.</span>
+          </div>
+        </li>
+      </ul>
+
+      <section class="cta-section">
+        <div class="cta-pill">
+          <div class="cta-text-wrap">
+            <span class="cta-main">Cuéntanos tu caso por mensaje</span>
+            <span class="cta-sub">Analizamos tu negocio sin compromiso</span>
+          </div>
+          <div class="cta-arrow" aria-hidden="true">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="#F5F5F3" stroke-width="2.6" stroke-linecap="square" stroke-linejoin="miter" />
+            </svg>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    if (new URLSearchParams(window.location.search).get('export') === '1') {
+      document.body.classList.add('export-mode');
+    }
+  </script>
+</body>
+</html>

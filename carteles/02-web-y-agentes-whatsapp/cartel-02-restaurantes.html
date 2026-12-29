@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Serie 02 — Cartel 02 | Solución para restaurantes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --base-paper: #F5F5F3;
+      --base-ink: #121417;
+      --accent: #CC0052;
+      --ink-muted: #2D3036;
+      --ink-rule: rgba(18, 20, 23, 0.14);
+      --paper-muted: #C8CBD2;
+      --paper-rule: rgba(245, 245, 243, 0.14);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #E4E4E0;
+      font-family: 'Figtree', sans-serif;
+      color: var(--base-ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px;
+    }
+
+    body.export-mode {
+      padding: 0;
+      margin: 0;
+      background: var(--base-paper);
+      min-height: auto;
+      display: block;
+    }
+
+    .poster {
+      width: 1080px;
+      height: 1350px;
+      background: var(--base-paper);
+      color: var(--base-ink);
+      padding: 152px 84px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .safe-frame {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .hero {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .headline {
+      font-family: 'Archivo', sans-serif;
+      font-weight: 900;
+      font-size: 64px;
+      line-height: 1;
+      letter-spacing: -0.025em;
+      color: var(--base-ink);
+    }
+
+    .subheadline {
+      font-size: 26px;
+      font-weight: 500;
+      line-height: 1.35;
+      color: var(--ink-muted);
+      text-wrap: balance;
+    }
+
+    .signal-rule {
+      width: 100%;
+      height: 6px;
+      background: var(--accent);
+    }
+
+    /* Flujo real: Problema detectado -> Atención del Agente IA en WhatsApp */
+    .problem-strip {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .box-problem,
+    .box-solution {
+      border-radius: 14px;
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .box-problem {
+      background: #FFFFFF;
+      border: 1.5px solid var(--ink-rule);
+    }
+
+    .box-solution {
+      background: var(--base-ink);
+      color: var(--base-paper);
+    }
+
+    .box-tag {
+      font-family: 'Archivo', sans-serif;
+      font-weight: 800;
+      font-size: 18px;
+      color: var(--accent);
+    }
+
+    .box-solution .box-tag {
+      color: #FF6B9D;
+    }
+
+    .box-text {
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 1.35;
+      color: var(--base-ink);
+    }
+
+    .box-solution .box-text {
+      color: var(--base-paper);
+    }
+
+    /* Simulación limpia del Agente IA en WhatsApp */
+    .chat-panel {
+      background: var(--base-ink);
+      color: var(--base-paper);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .chat-header {
+      padding: 16px 26px;
+      border-bottom: 1px solid var(--paper-rule);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .chat-title {
+      font-family: 'Archivo', sans-serif;
+      font-weight: 800;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .chat-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 2px;
+      background: var(--accent);
+    }
+
+    .chat-sample {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--paper-muted);
+    }
+
+    .chat-body {
+      padding: 24px 28px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .msg {
+      max-width: 82%;
+      padding: 16px 20px;
+      border-radius: 14px;
+      font-size: 20px;
+      line-height: 1.38;
+      font-weight: 500;
+    }
+
+    .msg-client {
+      align-self: flex-start;
+      background: #23262C;
+      color: var(--base-paper);
+    }
+
+    .msg-agent {
+      align-self: flex-end;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    .msg-meta {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: var(--paper-muted);
+    }
+
+    .msg-agent .msg-meta {
+      color: #FFFFFF;
+    }
+
+    .panel-sync {
+      margin-top: 4px;
+      padding: 14px 20px;
+      border: 1px solid var(--paper-rule);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--base-paper);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sync-status {
+      color: #FF6B9D;
+      font-weight: 700;
+    }
+
+    /* Resultados */
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      column-gap: 24px;
+      padding-top: 22px;
+      border-top: 1.5px solid var(--ink-rule);
+    }
+
+    .pillar {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .pillar-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pillar-mark {
+      width: 11px;
+      height: 11px;
+      border-radius: 2px;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .pillar-title {
+      font-family: 'Archivo', sans-serif;
+      font-weight: 800;
+      font-size: 21px;
+      color: var(--base-ink);
+    }
+
+    .pillar-desc {
+      font-size: 18px;
+      line-height: 1.32;
+      font-weight: 600;
+      color: var(--ink-muted);
+      padding-left: 21px;
+    }
+  </style>
+</head>
+<body>
+  <main class="poster" aria-label="Evidencia de solución web y agente IA en WhatsApp para restaurantes">
+    <div class="safe-frame">
+      <header class="hero">
+        <h1 class="headline">Solución para restaurantes</h1>
+        <p class="subheadline">Resolvemos los cuellos de botella en hora pico conectando WhatsApp directo con tu cocina y domicilios.</p>
+      </header>
+
+      <div class="signal-rule" aria-hidden="true"></div>
+
+      <div class="problem-strip">
+        <div class="box-problem">
+          <span class="box-tag">Problema habitual</span>
+          <p class="box-text">Mensajes sin responder en hora pico, pedidos anotados con error y pérdida de tiempo cotizando envíos.</p>
+        </div>
+        <div class="box-solution">
+          <span class="box-tag">Cómo lo resolvemos</span>
+          <p class="box-text">Agente IA que toma el pedido completo, calcula el domicilio por distancia y lo envía al panel de cocina.</p>
+        </div>
+      </div>
+
+      <div class="chat-panel">
+        <div class="chat-header">
+          <span class="chat-title">
+            <span class="chat-dot" aria-hidden="true"></span>
+            Agente IA en WhatsApp
+          </span>
+          <span class="chat-sample">Muestra ilustrativa</span>
+        </div>
+        <div class="chat-body">
+          <div class="msg msg-client">
+            <span class="msg-meta">Cliente</span>
+            Hola, quiero 2 combos especiales y saber cuánto vale el envío a San Fernando.
+          </div>
+          <div class="msg msg-agent">
+            <span class="msg-meta">Agente del restaurante</span>
+            Son $48.000 más $6.000 de envío por distancia. Total $54.000. ¿Confirmas el pedido y forma de pago?
+          </div>
+          <div class="panel-sync">
+            <span>Panel web de cocina: Pedido #148 registrado</span>
+            <span class="sync-status">En preparación</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pillars">
+        <div class="pillar">
+          <div class="pillar-head">
+            <span class="pillar-mark" aria-hidden="true"></span>
+            <h2 class="pillar-title">Cero pedidos perdidos</h2>
+          </div>
+          <p class="pillar-desc">Respuesta inmediata incluso en horas pico.</p>
+        </div>
+
+        <div class="pillar">
+          <div class="pillar-head">
+            <span class="pillar-mark" aria-hidden="true"></span>
+            <h2 class="pillar-title">Envío exacto</h2>
+          </div>
+          <p class="pillar-desc">Cálculo automático según dirección y ruta.</p>
+        </div>
+
+        <div class="pillar">
+          <div class="pillar-head">
+            <span class="pillar-mark" aria-hidden="true"></span>
+            <h2 class="pillar-title">Control en web</h2>
+          </div>
+          <p class="pillar-desc">Menú, ventas y caja en un solo panel.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    if (new URLSearchParams(window.location.search).get('export') === '1') {
+      document.body.classList.add('export-mode');
+    }
+  </script>
+</body>
+</html>
